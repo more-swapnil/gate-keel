@@ -1,0 +1,94 @@
+# One primary owner per activity. /deliver must not run two orchestration workflows.
+# Skill IDs are the upstream names. Fallbacks are harness instructions, not vendored copies.
+
+workflowOwner: deliver
+
+activities:
+  project-discovery:
+    primary: new-project
+    supporting: []
+    fallback: main-chat-inspect-repo
+    conflicts: []
+    when: onboarding a repo, or /deliver finds stale or missing project context
+
+  requirements:
+    primary: grill-with-docs
+    supporting: [grilling, domain-modeling]
+    fallback: harness-requirements-interview
+    conflicts: [grill-me]
+    when: T1 and T2 feature work
+
+  bug-diagnosis:
+    primary: diagnosing-bugs
+    supporting: []
+    fallback: harness-reproduce-then-hypothesize
+    conflicts: [systematic-debugging]
+    when: the request is a defect or regression
+
+  specification:
+    primary: to-spec
+    supporting: []
+    fallback: harness-write-spec-with-numbered-acceptance-criteria
+    conflicts: []
+    when: T1 and T2 after requirements
+    harnessAdds: numbered acceptance criteria, because the to-spec template does not require them
+
+  planning:
+    primary: to-tickets
+    supporting: []
+    fallback: harness-single-slice-plan
+    conflicts: []
+    when: T1 with more than one slice, and all T2 work
+    skipWhen: T0, or a T1 change that fits one ticket
+
+  isolation:
+    primary: using-git-worktrees
+    supporting: []
+    fallback: work-on-feat-branch-in-current-checkout
+    conflicts: []
+    when: git repository with commits
+
+  implementation:
+    primary: implementer
+    supporting: [tdd, ponytail]
+    fallback: main-chat-implements-only-if-subagents-unavailable
+    conflicts: [implement]
+    when: after the required gate for the tier
+
+  review:
+    primary: ponytail-review
+    supporting: []
+    optional: [code-review]
+    fallback: harness-review-diff-against-acceptance-criteria
+    conflicts: [code-review]
+    when: after implementation
+    notes: >
+      ponytail-review is the default review. Run code-review only when the human
+      asks for a standards-and-spec review, and pass engineering/requirements/<slug>.md
+      as the spec path. Do not run both as complete reviews by default.
+
+  verification:
+    primary: verifier
+    supporting: [verification-before-completion]
+    fallback: main-chat-reruns-checks-and-quotes-output
+    conflicts: []
+    when: after implementation and after any review fix
+
+  security-review:
+    primary: security-reviewer
+    supporting: [differential-review]
+    fallback: stop-and-ask-human-if-t2-and-skill-missing
+    conflicts: []
+    when: T2 only
+
+  human-handover:
+    primary: deliver
+    supporting: [i-have-adhd]
+    fallback: lead-with-the-decision-needed
+    conflicts: []
+    when: every human-facing status message
+
+defaults:
+  loadEverySkill: false
+  executeOverlappingOrchestrators: false
+  missingSkillPolicy: use-documented-fallback-and-say-so

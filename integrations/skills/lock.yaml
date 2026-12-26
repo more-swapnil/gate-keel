@@ -1,0 +1,55 @@
+# Reproducible pins for Harness Kit skill installation.
+# Update only after reviewing upstream changes. Never float to latest.
+
+skillsCli: "1.12.2"
+lockedAt: "2026-12-26"
+nodeEngineNote: "skills@1.12.2 declares Node >=22.20.0"
+
+sources:
+  mattpocock:
+    repository: mattpocock/skills
+    commit: "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+    verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
+  superpowers:
+    repository: obra/superpowers
+    commit: "522986dabe61efd8bee711a6ffe30df679cf6195"
+    verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
+  ponytail:
+    repository: DietrichGebert/ponytail
+    commit: "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+    verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
+  i-have-adhd:
+    repository: ayghri/i-have-adhd
+    commit: "658a9d0ff51e087300d864d8fa3569426337f997"
+    verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
+  trailofbits:
+    repository: trailofbits/skills
+    commit: "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
+
+install:
+  - source: mattpocock
+    skills:
+      - grill-with-docs
+      - grilling
+      - domain-modeling
+      - to-spec
+      - to-tickets
+      - tdd
+      - diagnosing-bugs
+      - code-review
+      - codebase-design
+  - source: superpowers
+    skills:
+      - using-git-worktrees
+      - verification-before-completion
+  - source: ponytail
+    skills:
+      - ponytail
+      - ponytail-review
+  - source: i-have-adhd
+    skills:
+      - i-have-adhd
+  - source: trailofbits
+    skills:
+      - differential-review

@@ -1,0 +1,133 @@
+# Upstream skill sources used by Harness Kit.
+# Skills are installed from the original repositories. They are not vendored here.
+# Pins live in lock.yaml. Do not silently upgrade.
+
+installer:
+  package: skills
+  method: npx
+  notes: >
+    Pin the CLI version from lock.yaml. skills@1.12.2 declares Node >=22.20.0.
+    Install with owner/repo@<40-char-commit> so the CLI records the commit.
+
+sources:
+  - id: mattpocock
+    repository: mattpocock/skills
+    sourceUrl: https://github.com/mattpocock/skills
+    installationMethod: npx-skills
+    license: MIT
+    reviewStatus: reviewed-docs-and-installed-skill-text
+    compatibility:
+      - cursor
+      - claude-code
+      - codex
+    selectedSkills:
+      - name: grill-with-docs
+        path: skills/engineering/grill-with-docs/SKILL.md
+        role: primary-requirements
+      - name: grilling
+        path: skills/productivity/grilling/SKILL.md
+        role: supporting-requirements
+      - name: domain-modeling
+        path: skills/engineering/domain-modeling/SKILL.md
+        role: supporting-domain
+      - name: to-spec
+        path: skills/engineering/to-spec/SKILL.md
+        role: primary-specification
+      - name: to-tickets
+        path: skills/engineering/to-tickets/SKILL.md
+        role: primary-planning
+      - name: tdd
+        path: skills/engineering/tdd/SKILL.md
+        role: primary-implementation-method
+      - name: diagnosing-bugs
+        path: skills/engineering/diagnosing-bugs/SKILL.md
+        role: primary-bug-diagnosis
+      - name: code-review
+        path: skills/engineering/code-review/SKILL.md
+        role: supporting-review
+      - name: codebase-design
+        path: skills/engineering/codebase-design/SKILL.md
+        role: optional-design-vocabulary
+    notSelected:
+      - name: implement
+        reason: Second orchestrator. It implements, commits, then runs code-review. Harness Kit uses the implementer agent instead.
+      - name: grill-me
+        reason: Overlaps grill-with-docs. Use grill-with-docs when a codebase is present.
+    dependencies:
+      grill-with-docs: [grilling, domain-modeling]
+    conflicts:
+      - implement
+
+  - id: superpowers
+    repository: obra/superpowers
+    sourceUrl: https://github.com/obra/superpowers
+    installationMethod: npx-skills
+    license: MIT
+    reviewStatus: reviewed-docs-and-installed-skill-text
+    compatibility:
+      - cursor
+      - claude-code
+      - codex
+    selectedSkills:
+      - name: using-git-worktrees
+        path: skills/using-git-worktrees/SKILL.md
+        role: primary-isolation
+      - name: verification-before-completion
+        path: skills/verification-before-completion/SKILL.md
+        role: supporting-verification
+    notSelected:
+      - name: test-driven-development
+        reason: Overlaps Matt Pocock tdd. One TDD owner.
+      - name: systematic-debugging
+        reason: Overlaps diagnosing-bugs. One diagnosis owner.
+    conflicts:
+      - test-driven-development
+      - systematic-debugging
+
+  - id: ponytail
+    repository: DietrichGebert/ponytail
+    sourceUrl: https://github.com/DietrichGebert/ponytail
+    installationMethod: npx-skills
+    license: MIT
+    reviewStatus: reviewed-docs-and-installed-skill-text
+    compatibility:
+      - cursor
+    selectedSkills:
+      - name: ponytail
+        path: skills/ponytail/SKILL.md
+        role: supporting-implementation-simplicity
+      - name: ponytail-review
+        path: skills/ponytail-review/SKILL.md
+        role: primary-review
+    conflicts:
+      - code-review
+
+  - id: i-have-adhd
+    repository: ayghri/i-have-adhd
+    sourceUrl: https://github.com/ayghri/i-have-adhd
+    installationMethod: npx-skills
+    license: MIT
+    reviewStatus: reviewed-docs-and-installed-skill-text
+    compatibility:
+      - cursor
+      - claude-code
+      - codex
+    selectedSkills:
+      - name: i-have-adhd
+        path: skills/i-have-adhd/SKILL.md
+        role: human-message-style
+
+  - id: trailofbits
+    repository: trailofbits/skills
+    sourceUrl: https://github.com/trailofbits/skills
+    installationMethod: npx-skills
+    license: CC-BY-SA-4.0
+    reviewStatus: reviewed-docs-and-installed-skill-text
+    compatibility:
+      - cursor
+      - claude-code
+    selectedSkills:
+      - name: differential-review
+        path: plugins/differential-review/skills/differential-review/SKILL.md
+        role: primary-security-method
+    notes: Share-alike license. Keep attribution. Do not relicense as MIT.
