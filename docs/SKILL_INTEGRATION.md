@@ -1,6 +1,6 @@
 # Skill integration
 
-Harness Kit installs original skills from their upstream repositories. It does not copy those skills into this repo, and it does not rewrite them.
+Gate-Keel installs original skills from their upstream repositories. It does not copy those skills into this repo, and it does not rewrite them. See `product_identity.yaml`.
 
 ## Sources
 
@@ -21,6 +21,8 @@ Rules:
 - TDD owner is Matt Pocock `tdd`. Superpowers `test-driven-development` is not installed.
 - Diagnosis owner is `diagnosing-bugs`. Superpowers `systematic-debugging` is not installed.
 - If a skill file is missing, `/deliver` uses `skills/deliver/fallbacks.md` and tells the human.
+- Restricted skills remain pinned and are not part of default automatic installation. See `docs/SECURITY_STATUS.md`.
+- Each Restricted skill requires its own `--accept-restricted <skill>` after the human accepts that skill's restrictions. `--include-restricted` is not blanket approval.
 
 ## Licenses
 
@@ -32,7 +34,9 @@ Rules:
 | ayghri/i-have-adhd | MIT |
 | trailofbits/skills | CC BY-SA 4.0 |
 
-Keep Trail of Bits attribution. Do not relicense that skill as MIT.
+Keep Trail of Bits attribution. Do not relicense that skill as MIT or Apache-2.0.
+
+The maintainer stated that a project copyright `LICENSE` is not required. That decision does not change upstream skill licenses. Formal notices: `THIRD_PARTY_NOTICES.md`.
 
 ## Updating a pin
 

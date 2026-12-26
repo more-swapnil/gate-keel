@@ -1,0 +1,20 @@
+# Central product-identity source.
+# Public name, repository name, and intended npm package name approved on 2026-12-26.
+# VERSION remains the authoritative version file. This field must match VERSION.
+
+publicName: Gate-Keel
+repositoryName: gate-keel
+repositoryUrl: https://github.com/more-swapnil/gate-keel
+npmPackageName: gate-keel
+cliName: gate-keel
+publicSlug: gate-keel
+localWorkingName: Gate-Keel
+localRepositoryName: gate-keel
+publicIdentityStatus: approved
+retiredPublicName: Harness Kit
+compatibilityStateDir: .harness-kit
+version: 1.0.0
+copyrightHolder: Swapnil More
+license:
+  type: none
+  status: not-required

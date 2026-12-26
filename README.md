@@ -1,85 +1,129 @@
-# Harness Kit
+# Gate-Keel
 
 The engineering harness for AI coding agents.
 
-Harness Kit does not replace Cursor, Claude Code, Codex, Superpowers, Ponytail, or other proven skills. It makes a small set of engineering workflows, agents, and safety checks work together.
+[GitHub](https://github.com/more-swapnil/gate-keel) · [Wiki](https://github.com/more-swapnil/gate-keel/wiki) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-This repository is the current working harness. A public npm CLI is planned and is **not** implemented yet.
+Gate-Keel keeps one orchestrator, three agents, human approval gates, and pinned upstream skills working together. It does not replace Cursor, Claude Code, Codex, Superpowers, Ponytail, or other proven skills.
 
-## What problem it solves
+**Version:** `1.0.0`  
+**Repository:** `more-swapnil/gate-keel`  
+**npm package:** `gate-keel` (**unpublished** until a human publishes it)
 
-Coding agents skip steps: they change code before reading it, mix review with implementation, and claim success without evidence. Harness Kit keeps one orchestrator (`/deliver`), three agents, human approval gates, and pinned upstream skills.
+Do not run `npx harness-kit`. The former public name Harness Kit is retired because it collides with unrelated projects.
 
-## Why not just install individual skills?
+## Why Gate-Keel
 
-Individual skills do not decide order, risk, or who owns a stage. Without a harness, `implement`, `tdd`, and two review skills can all run as competing workflows. Harness Kit names one primary owner per activity and records the pins in `integrations/skills/`.
+Coding agents often skip steps: they change code before reading it, mix review with implementation, and claim success without evidence. Gate-Keel gives that work a fixed order:
 
-## How it works with existing coding agents
+1. `/new-project` inspects the repository and records verified facts.
+2. `/deliver` classifies the change as T0, T1, or T2.
+3. Implementation, review, and verification run in that order.
+4. A human approves G1, G2, and G3 as required. Agents never merge.
 
-Today the installer targets Cursor / Grok Build:
+Individual skills do not decide order, risk, or who owns a stage. Gate-Keel names one primary owner per activity and records the pins in `integrations/skills/`.
 
-- skills go to `~/.agents/skills/`
-- agents go to `~/.cursor/agents/`
-- the guard is registered in `~/.cursor/hooks.json`
+## Requirements
 
-Claude Code and Codex adapters are not implemented. Their native config locations differ. Do not copy `.cursor/` files into those tools.
+- Python 3.8 or newer
+- Git
+- Node.js. The pinned skills CLI (`skills@1.12.2`) declares Node `>=22.20.0`
+- Cursor / Grok Build for the current installer target
+
+Claude Code and Codex adapters are not implemented. See `docs/ADAPTER_COMPATIBILITY.md`.
 
 ## Install
 
-Needs Node.js, Python 3, and Git. On this project's current skills CLI pin (`skills@1.12.2`), Node `>=22.20.0` is declared by that package.
+Preview first. The default install writes to the current user account.
 
-macOS, Linux, Git Bash, or WSL:
+From this repository on Windows:
 
-```bash
-./install.sh
+```powershell
+node bin/gate-keel.js init --dry-run
+node bin/gate-keel.js init
 ```
 
-Preview without writing:
+From this repository on macOS, Linux, Git Bash, or WSL:
 
 ```bash
 ./install.sh --dry-run
+./install.sh
 ```
 
-Windows can also run:
+Python installer, same result:
 
-```powershell
+```bash
 python scripts/harness_install.py --dry-run
+python scripts/harness_install.py
 ```
 
-The installer backs up a file before replacing a different copy, leaves identical files unchanged, and merges hooks instead of replacing unrelated hook entries. It installs third-party skills at the commits in `integrations/skills/lock.yaml`.
+After the npm package is published:
 
-Restart the app after install.
+```bash
+npx gate-keel init --dry-run
+npx gate-keel init
+```
+
+The installer writes a manifest, stops on conflicts, and can roll back or uninstall managed files. User-owned files are never overwritten. `--force` is rejected. Restart the app after install.
+
+Full steps: [Installation](docs/INSTALLATION.md) and [Getting started](docs/GETTING_STARTED.md). Wiki source is also in `docs/wiki/`.
 
 ## Use in a project
 
-1. Open the target repo.
+1. Open the target repository.
 2. Run `/new-project` once. It inspects the repo, records a command baseline, and writes `engineering/` context. It does not change application code.
 3. For each change, run `/deliver <what you want>`.
 
-| Tier | Use for | Gates |
-| --- | --- | --- |
-| T0 | Small isolated change | G3 before merge |
-| T1 | Normal feature or bug | G1, G3 |
-| T2 | High-risk change | G1, G2, G3, plus security review |
+| Tier | Use for | G1 | G2 | G3 |
+| --- | --- | --- | --- | --- |
+| T0 | Small isolated change | Not required | Not required | Required before merge |
+| T1 | Normal feature or bug | Required | Not required | Required |
+| T2 | High-risk change | Required | Required | Required |
 
-T0 uses a short brief. It does not create a spec or tickets.
+T0 uses a short brief. It does not create a spec or tickets. T0 stays in the current working tree unless isolation is required.
 
-## Included capabilities
+## What gets installed
 
-- Onboarding and discovery: `/new-project`
-- Delivery orchestration: `/deliver`
+| Item | Location |
+| --- | --- |
+| Kit skills | `~/.agents/skills/` |
+| Agents | `~/.cursor/agents/` |
+| Guard hook | `~/.cursor/hooks/guard.py` and `~/.cursor/hooks.json` |
+| Install state | `~/.harness-kit/` |
+
+Included:
+
+- Onboarding skill: `/new-project`
+- Delivery skill: `/deliver`
 - Agents: `implementer`, `verifier`, `security-reviewer`
 - Safety hook: `hooks/guard.py` (a guardrail, not a security boundary)
-- Pinned upstream skills listed in `integrations/skills/sources.yaml`
+- Default upstream skills marked Approved: `tdd`, `verification-before-completion`, `ponytail`
 
-Not included yet: npm CLI, Claude Code adapter, Codex adapter, MCP catalog, benchmarks.
+Restricted skills stay pinned and are not installed by default. Each Restricted skill needs its own `--accept-restricted <skill>` after a human reviews `docs/SECURITY_STATUS.md`. `--include-restricted` is not blanket approval.
 
-## Limits
+## CLI
 
-- Hooks catch common mistakes. Pattern checks can be bypassed. Use protected default branches, keep production credentials off the machine, and rely on CI.
-- User-level agents and hooks do not reach Cloud Agents. Copy them into the repo if you use those.
-- Trail of Bits skills are CC BY-SA 4.0. Other selected upstream skills are MIT.
-- Desktop-app `/deliver` has not been run end to end in this upgrade.
+```text
+gate-keel init [installer options]
+gate-keel rollback [--home <dir>]
+gate-keel uninstall [--home <dir>] [--remove-skills --yes]
+gate-keel --version
+gate-keel --help
+```
+
+`init` wraps `scripts/harness_install.py`. It does not replace the installer.
+
+## Security
+
+- Human gates G1, G2, and G3. Agents never self-approve.
+- Installer conflict stop, manifest ownership, rollback, and uninstall of managed files only.
+- Test cleanup only through `scripts/sandbox_manager.py`.
+- Guard pattern checks for common destructive commands. These checks can be bypassed.
+- Upstream skills are installed from pinned commits and are not vendored.
+
+A PowerShell `$home` / `$HOME` collision deleted real user-profile directories during earlier development. See `docs/INCIDENT_2026-12-26.md`. Do not use `$home` in PowerShell.
+
+Report vulnerabilities privately. See `SECURITY.md`.
 
 ## Tests
 
@@ -87,6 +131,34 @@ Not included yet: npm CLI, Claude Code adapter, Codex adapter, MCP catalog, benc
 python -m unittest discover -s tests -v
 ```
 
-## Contribute
+Tests that need a disposable home use `scripts/sandbox_manager.py`. Do not point tests at the real user profile. See `docs/TEST_SAFETY.md`.
 
-See `docs/ASSESSMENT.md` and `docs/MIGRATION_PLAN.md` for the current upgrade. Do not vendor upstream skills into this repo.
+CI is defined in `.github/workflows/ci.yml` for Windows, Ubuntu, and macOS.
+
+## Documentation
+
+| Doc | Purpose |
+| --- | --- |
+| [Wiki](https://github.com/more-swapnil/gate-keel/wiki) | User-facing guides |
+| [Getting started](docs/GETTING_STARTED.md) | First install and first change |
+| [Installation](docs/INSTALLATION.md) | Install, rollback, uninstall |
+| [Architecture](docs/ARCHITECTURE.md) | Components and workflow |
+| [Configuration](docs/CONFIGURATION.md) | Pins, flags, sandbox variables |
+| [Security status](docs/SECURITY_STATUS.md) | Approved and Restricted skills |
+| [Known limitations](docs/KNOWN_LIMITATIONS.md) | Current gaps |
+| [Third-party notices](THIRD_PARTY_NOTICES.md) | Upstream credit and licenses |
+| [Changelog](CHANGELOG.md) | Release notes |
+
+## Contributing
+
+See `CONTRIBUTING.md`. Do not vendor upstream skills into this repo.
+
+## License and credit
+
+The maintainer stated that a project copyright `LICENSE` is not required. This repository has no project `LICENSE` file. That is not a public-domain dedication.
+
+Upstream skill licenses are listed in `docs/SKILL_INTEGRATION.md` and `THIRD_PARTY_NOTICES.md`. Trail of Bits skills are CC BY-SA 4.0. Other selected upstream skills are MIT. Those skills are installed from their original repositories.
+
+See also `ACKNOWLEDGEMENTS.md` and `docs/LICENSE_DECISION.md`.
+
+Gate-Keel is independently maintained. External projects keep their original ownership and licenses. Upstream developers do not endorse Gate-Keel unless they expressly say so.

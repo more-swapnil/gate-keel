@@ -65,7 +65,50 @@ def _strip_commit_message(command: str) -> str:
     )
 
 
+def _looks_like_sandbox_cleanup(command: str) -> bool:
+    text = _unquote(command)
+    return bool(
+        re.search(r"sandbox_manager\.py\b", text, re.I)
+        and re.search(r"\bcleanup\b", text, re.I)
+        and re.search(r"--id\b", text, re.I)
+        and not re.search(r"--path\b", text, re.I)
+    )
+
+
+def _recursive_delete_present(command: str) -> bool:
+    text = _unquote(command)
+    patterns = (
+        r"\brm\b[^\n]*\s(-[a-zA-Z]*r[a-zA-Z]*|--recursive)\b",
+        r"\bremove-item\b[^\n]*-recurse\b",
+        r"\bri\b[^\n]*-recurse\b",
+        r"\b(rd|rmdir|del|erase)\b[^\n]*/s\b",
+        r"\bshutil\.rmtree\b",
+    )
+    return any(re.search(pattern, text, re.I) for pattern in patterns)
+
+
+def _dangerous_delete_target(command: str) -> bool:
+    text = _unquote(command)
+    return bool(
+        re.search(
+            r"(^|[\s\"'=])(/|/\*|~|~/|\$HOME|\$home|\$\{HOME\}|\$PROFILE|\$\{PROFILE\}|%USERPROFILE%|%HOMEPATH%|\.git)([\\/\s\"']|$)",
+            text,
+            re.I,
+        )
+        or re.search(r"[A-Za-z]:[\\/]?(\s|$|\"|')", text)
+    )
+
+
 def _rm_decision(command: str) -> tuple[str, str] | None:
+    if _looks_like_sandbox_cleanup(command):
+        return None
+    if _recursive_delete_present(command):
+        if _dangerous_delete_target(command) or re.search(r"\$home\b|\$HOME\b|\$PROFILE\b", command, re.I):
+            return _result("deny", "Recursive deletion of a root, home, profile, or .git path is blocked.")
+        return _result(
+            "deny",
+            "Recursive deletion is blocked unless it is a registered sandbox_manager cleanup --id command. Pattern checks cannot fully parse every shell.",
+        )
     tokens = _tokens(_unquote(command))
     if not tokens or tokens[0].lower() not in {"rm", "del", "remove-item"}:
         if not re.search(r"\brm\b|\bremove-item\b", command, re.I):
@@ -81,11 +124,11 @@ def _rm_decision(command: str) -> tuple[str, str] | None:
     recursive = "r" in flags.lower() or "--recursive" in long_flags or "-recurse" in {t.lower() for t in tokens}
     force = "f" in flags.lower() or "--force" in long_flags or "-force" in {t.lower() for t in tokens}
     targets = [token for token in tokens[1:] if not token.startswith("-")]
-    dangerous = {"/", "/*", "~", "~/", "$HOME", "$HOME/", ".git", ".git/"}
+    dangerous = {"/", "/*", "~", "~/", "$HOME", "$HOME/", "$home", ".git", ".git/"}
     if recursive and (force or tokens[0].lower() == "remove-item"):
         for target in targets:
             cleaned = target.rstrip("/\\")
-            if target in dangerous or cleaned in {".git", "/", "~", "$HOME"} or cleaned.endswith("/.git"):
+            if target in dangerous or cleaned in {".git", "/", "~", "$HOME", "$home"} or cleaned.endswith("/.git"):
                 return _result("deny", "Deleting a root, home, or .git path is blocked.")
     return None
 

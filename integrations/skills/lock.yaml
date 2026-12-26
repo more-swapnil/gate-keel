@@ -1,4 +1,4 @@
-# Reproducible pins for Harness Kit skill installation.
+# Reproducible pins for local skill installation.
 # Update only after reviewing upstream changes. Never float to latest.
 
 skillsCli: "1.12.2"
@@ -27,7 +27,20 @@ sources:
     commit: "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
     verifiedAgainst: "GitHub HEAD and ~/.agents/.skill-lock.json on 2026-12-26"
 
+# Default automatic installation. Only Approved skills.
+# Restricted skills stay pinned below and are not installed unless each skill is named with --accept-restricted.
 install:
+  - source: mattpocock
+    skills:
+      - tdd
+  - source: superpowers
+    skills:
+      - verification-before-completion
+  - source: ponytail
+    skills:
+      - ponytail
+
+restricted:
   - source: mattpocock
     skills:
       - grill-with-docs
@@ -35,17 +48,14 @@ install:
       - domain-modeling
       - to-spec
       - to-tickets
-      - tdd
       - diagnosing-bugs
       - code-review
       - codebase-design
   - source: superpowers
     skills:
       - using-git-worktrees
-      - verification-before-completion
   - source: ponytail
     skills:
-      - ponytail
       - ponytail-review
   - source: i-have-adhd
     skills:

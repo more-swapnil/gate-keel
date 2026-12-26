@@ -1,0 +1,55 @@
+{
+  "name": "gate-keel",
+  "version": "1.0.0",
+  "description": "Gate-Keel engineering harness for AI coding agents",
+  "homepage": "https://github.com/more-swapnil/gate-keel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/more-swapnil/gate-keel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/more-swapnil/gate-keel/issues"
+  },
+  "keywords": [
+    "gate-keel",
+    "cursor",
+    "skills",
+    "agents",
+    "installer"
+  ],
+  "bin": {
+    "gate-keel": "bin/gate-keel.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": false,
+  "scripts": {
+    "test": "python -m unittest discover -s tests -v",
+    "prepublishOnly": "python scripts/compliance_check.py && python -m unittest discover -s tests -v && node bin/gate-keel.js --version"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "hooks/",
+    "skills/",
+    "agents/",
+    "integrations/",
+    "docs/",
+    "install.sh",
+    "VERSION",
+    "product_identity.yaml",
+    "compliance.yaml",
+    "README.md",
+    "CHANGELOG.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "DCO",
+    "THIRD_PARTY_NOTICES.md",
+    "ACKNOWLEDGEMENTS.md",
+    "THIRD_PARTY_LICENSES/"
+  ]
+}

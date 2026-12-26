@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the harness for your user account. Safe to run again.
+# Installs Gate-Keel for your user account. Safe to run again.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 command -v npx >/dev/null || { echo "Install Node.js first."; exit 1; }

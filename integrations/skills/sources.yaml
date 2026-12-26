@@ -1,4 +1,4 @@
-# Upstream skill sources used by Harness Kit.
+# Upstream skill sources used by Gate-Keel.
 # Skills are installed from the original repositories. They are not vendored here.
 # Pins live in lock.yaml. Do not silently upgrade.
 
@@ -50,7 +50,7 @@ sources:
         role: optional-design-vocabulary
     notSelected:
       - name: implement
-        reason: Second orchestrator. It implements, commits, then runs code-review. Harness Kit uses the implementer agent instead.
+        reason: Second orchestrator. It implements, commits, then runs code-review. Gate-Keel uses the implementer agent instead.
       - name: grill-me
         reason: Overlaps grill-with-docs. Use grill-with-docs when a codebase is present.
     dependencies:

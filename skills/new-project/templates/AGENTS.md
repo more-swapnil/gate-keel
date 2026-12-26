@@ -14,6 +14,9 @@
 - Never touch production data or systems. Never read or print secrets.
 - Never merge or deploy. A human does both.
 - Report failing or skipped tests as they are. Do not weaken a test to make it pass.
+- No AI agent may execute recursive file deletion against an arbitrary user-supplied directory.
+- Test cleanup must use a registered sandbox manager. When the target cannot be proven safe, DENY.
+- Do not use `$home` or assign to `$HOME` in PowerShell.
 
 ## High-risk paths (always tier T2)
 - TODO (auth, payments, migrations, CI, infrastructure)

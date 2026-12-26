@@ -59,6 +59,12 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(perm("rm -r -f /"), "deny")
         self.assertEqual(perm("rm -rf /*"), "deny")
         self.assertEqual(perm("rm -rf .git"), "deny")
+        self.assertEqual(perm("rm -rf ~"), "deny")
+        self.assertEqual(perm("Remove-Item -Recurse -Force $HOME"), "deny")
+        self.assertEqual(perm("Remove-Item -Recurse -Force $home"), "deny")
+        self.assertEqual(perm("Remove-Item -Recurse -Force $PROFILE"), "deny")
+        self.assertEqual(perm("rd /s /q C:\\temp"), "deny")
+        self.assertEqual(perm("python -c \"import shutil; shutil.rmtree('dist')\""), "deny")
 
     def test_secret_reads_denied(self):
         self.assertEqual(perm(file_path=".env"), "deny")
@@ -89,7 +95,12 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(perm("kubectl get pods"), "allow")
         self.assertEqual(perm("npx prisma generate"), "allow")
         self.assertEqual(perm("git status"), "allow")
-        self.assertEqual(perm("rm -rf dist"), "allow")
+        self.assertEqual(perm("rm -rf dist"), "deny")
+        self.assertEqual(perm("rm README.md"), "allow")
+        self.assertEqual(
+            perm("python scripts/sandbox_manager.py cleanup --id abcdef"),
+            "allow",
+        )
         self.assertEqual(perm(file_path=".env.example"), "allow")
         self.assertEqual(perm('git commit -m "do not drop table"'), "allow")
         self.assertEqual(perm('git commit -m "update .env docs"'), "allow")

@@ -1,5 +1,140 @@
+# Gate-Keel ignore rules.
+# Keep product source, official docs, skill pins, and tests trackable.
+# See docs/GITIGNORE_POLICY.md.
+
+# --- Operating system files ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# --- IDE and editor local state ---
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# Do not ignore canonical product directories:
+# agents/, skills/, hooks/, integrations/, scripts/, tests/, docs/
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm/
+.pnpm-store/
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+*.tsbuildinfo
+.eslintcache
+dist/
+build/
+coverage/
+
+# Keep package.json and lockfiles trackable when they exist.
+
+# --- Python ---
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+env/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+
+# --- Environment files and secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+credentials.json
+*-credentials.json
+.npmrc
+.pypirc
+.aws/
+.azure/
+gha-creds-*.json
+
+# --- Logs and generated reports ---
+*.log
+logs/
+*.pid
+*.seed
+pip-log.txt
+installer-report.txt
+uninstall-report.txt
+rollback-report.txt
+
+# Official product documentation in docs/ stays tracked.
+
+# --- Harness Kit runtime and testing data ---
 .harness-kit/
+.harness-kit-sandbox.json
+sandbox-registry.json
+HarnessKit-TestSandboxes/
+.hk-sandbox/
+hk-sandbox-*/
+**/profile/.harness-kit/
+
+# Keep scripts/sandbox_manager.py, scripts/fs_safety.py, and sandbox tests.
+# Keep integrations/skills/lock.yaml, sources.yaml, and capabilities.yaml.
+
+# --- Temporary files ---
+.tmp/
+tmp/
+temp/
 *.bak
+*.orig
+*.tmp
+*.temp
+*.rej
+*.crash
+crash-dumps/
+
+# --- Local diagnostic leftovers ---
+.cache/
+.history/

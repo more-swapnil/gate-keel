@@ -1,0 +1,27 @@
+# Machine-readable compliance status.
+# Change a status only after verifiable evidence exists.
+# This file is not a legal opinion.
+
+compliance:
+  originalCopyright:
+    status: pending
+    notes: Copyright holder name Swapnil More is recorded. Ownership of original contributions is not yet attested. Maintainer statements about AI creation and upstream credit are recorded. Those statements are not a completed ownership attestation.
+  license:
+    selected: none
+    status: not-required
+    notes: Maintainer stated on 2026-12-26 that a project copyright LICENSE is not required. Third-party credit remains required.
+  thirdPartyAttribution:
+    status: pending
+    notes: Notices and acknowledgements are drafted and structurally checked. Public distribution still requires maintainer review of those drafts.
+  contributorRights:
+    status: pending
+    notes: DCO 1.1 and contribution procedure are prepared. No contributor sign-off history exists yet.
+  employmentIpReview:
+    status: pending
+    notes: Maintainer stated they have no employment to worry about. Contractor, client, confidential-material, and assignment rows remain unanswered.
+  trademarkScreening:
+    status: pending
+    notes: Preliminary name screening exists. It is not trademark clearance.
+  publicDistribution:
+    status: blocked
+    notes: Blocked until a human publishes. Desktop validation, remote CI, and npm publication remain undone. A project copyright LICENSE is not required.

@@ -15,6 +15,11 @@ activities:
     primary: grill-with-docs
     supporting: [grilling, domain-modeling]
     fallback: harness-requirements-interview
+    securityStatus: Restricted
+    defaultInstall: false
+    supportingSecurity:
+      grilling: Restricted
+      domain-modeling: Restricted
     conflicts: [grill-me]
     when: T1 and T2 feature work
 
@@ -24,11 +29,15 @@ activities:
     fallback: harness-reproduce-then-hypothesize
     conflicts: [systematic-debugging]
     when: the request is a defect or regression
+    securityStatus: Restricted
+    defaultInstall: false
 
   specification:
     primary: to-spec
     supporting: []
     fallback: harness-write-spec-with-numbered-acceptance-criteria
+    securityStatus: Restricted
+    defaultInstall: false
     conflicts: []
     when: T1 and T2 after requirements
     harnessAdds: numbered acceptance criteria, because the to-spec template does not require them
@@ -37,6 +46,8 @@ activities:
     primary: to-tickets
     supporting: []
     fallback: harness-single-slice-plan
+    securityStatus: Restricted
+    defaultInstall: false
     conflicts: []
     when: T1 with more than one slice, and all T2 work
     skipWhen: T0, or a T1 change that fits one ticket
@@ -45,12 +56,17 @@ activities:
     primary: using-git-worktrees
     supporting: []
     fallback: work-on-feat-branch-in-current-checkout
+    securityStatus: Restricted
+    defaultInstall: false
     conflicts: []
-    when: git repository with commits
+    when: T1 by default, T2 where practical, and T0 only when the tree is dirty, another agent is concurrent, files are shared or risky, or isolation is needed
 
   implementation:
     primary: implementer
     supporting: [tdd, ponytail]
+    supportingSecurity:
+      tdd: Approved
+      ponytail: Approved
     fallback: main-chat-implements-only-if-subagents-unavailable
     conflicts: [implement]
     when: after the required gate for the tier
@@ -59,6 +75,10 @@ activities:
     primary: ponytail-review
     supporting: []
     optional: [code-review]
+    securityStatus: Restricted
+    defaultInstall: false
+    optionalSecurity:
+      code-review: Restricted
     fallback: harness-review-diff-against-acceptance-criteria
     conflicts: [code-review]
     when: after implementation
@@ -70,6 +90,8 @@ activities:
   verification:
     primary: verifier
     supporting: [verification-before-completion]
+    supportingSecurity:
+      verification-before-completion: Approved
     fallback: main-chat-reruns-checks-and-quotes-output
     conflicts: []
     when: after implementation and after any review fix
@@ -80,6 +102,8 @@ activities:
     fallback: stop-and-ask-human-if-t2-and-skill-missing
     conflicts: []
     when: T2 only
+    supportingSecurity:
+      differential-review: Restricted
 
   human-handover:
     primary: deliver
@@ -87,8 +111,30 @@ activities:
     fallback: lead-with-the-decision-needed
     conflicts: []
     when: every human-facing status message
+    supportingSecurity:
+      i-have-adhd: Restricted
+
+skillSecurity:
+  grill-with-docs: Restricted
+  grilling: Restricted
+  domain-modeling: Restricted
+  to-spec: Restricted
+  to-tickets: Restricted
+  tdd: Approved
+  diagnosing-bugs: Restricted
+  code-review: Restricted
+  codebase-design: Restricted
+  using-git-worktrees: Restricted
+  verification-before-completion: Approved
+  ponytail: Approved
+  ponytail-review: Restricted
+  i-have-adhd: Restricted
+  differential-review: Restricted
 
 defaults:
   loadEverySkill: false
   executeOverlappingOrchestrators: false
   missingSkillPolicy: use-documented-fallback-and-say-so
+  restrictedSkillsDefaultInstall: false
+  approvedSkillsDefaultInstall: true
+  securityStates: [Approved, Restricted, Unreviewed, Rejected]

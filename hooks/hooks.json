@@ -1,8 +1,11 @@
 {
   "version": 1,
   "hooks": {
-    "beforeShellExecution": [{ "command": "python3 ./hooks/guard.py", "failClosed": true }],
-    "beforeReadFile": [{ "command": "python3 ./hooks/guard.py", "failClosed": true }]
-
+    "beforeShellExecution": [
+      { "command": "python ./hooks/guard.py", "failClosed": true, "timeout": 10 }
+    ],
+    "beforeReadFile": [
+      { "command": "python ./hooks/guard.py", "failClosed": true, "timeout": 10 }
+    ]
   }
 }
